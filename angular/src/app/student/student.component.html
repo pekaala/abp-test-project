@@ -1,0 +1,58 @@
+<div class="card">
+  <div class="card-header">
+    <div class="card-title">Students</div>
+    <button class="btn-go" (click)="goToDepartments()">Go to Departments</button>
+  </div>
+
+  <dx-data-grid
+    #dataGrid
+    [dataSource]="students"
+    keyExpr="id"
+    [showBorders]="true"
+    [rowAlternationEnabled]="true"
+    [allowColumnReordering]="true"
+    (onRowInserting)="onRowInserting($event)"
+    (onRowUpdating)="onRowUpdating($event)"
+    (onRowRemoving)="onRowRemoving($event)"
+  >
+    <dxo-search-panel [visible]="true"></dxo-search-panel>
+
+    <dxo-editing mode="popup" [allowAdding]="true" [allowUpdating]="true" [allowDeleting]="true">
+      <dxo-popup
+        title="Student Details"
+        [width]="700"
+        [height]="525"
+        [showTitle]="true"
+        [dragEnabled]="true"
+      ></dxo-popup>
+      <dxo-form>
+        <dxi-item dataField="firstName"></dxi-item>
+        <dxi-item dataField="lastName"></dxi-item>
+        <dxi-item dataField="identityNumber"></dxi-item>
+        <dxi-item dataField="city"></dxi-item>
+        <dxi-item dataField="district"></dxi-item>
+        <dxi-item
+          dataField="departmentId"
+          editorType="dxSelectBox"
+          [editorOptions]="{
+            dataSource: departments,
+            valueExpr: 'id',
+            displayExpr: 'name',
+            searchEnabled: true,
+            placeholder: 'Select a department',
+            noDataText: 'No departments available',
+          }"
+        ></dxi-item>
+      </dxo-form>
+    </dxo-editing>
+
+    <dxi-column dataField="firstName" caption="First Name"></dxi-column>
+    <dxi-column dataField="lastName" caption="Last Name"></dxi-column>
+    <dxi-column dataField="identityNumber" caption="Identity Number"></dxi-column>
+    <dxi-column dataField="city" caption="City"></dxi-column>
+    <dxi-column dataField="district" caption="District"></dxi-column>
+    <dxi-column dataField="departmentName" caption="Department"></dxi-column>
+    <dxi-column dataField="departmentId" [visible]="false"></dxi-column>
+    <dxi-column type="buttons"></dxi-column>
+  </dx-data-grid>
+</div>
